@@ -84,10 +84,10 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "artifactName": "Yu-TeX-Setup-${version}.${ext}"
+      "artifactName": "Yu-TeX-Setup.${ext}"
     },
     "portable": {
-      "artifactName": "Yu-TeX-Portable-${version}.${ext}"
+      "artifactName": "Yu-TeX-Portable.${ext}"
     },
     "npmRebuild": false,
     "asarUnpack": [

@@ -7,7 +7,38 @@ An offline LaTeX editor for Windows: source on the left, live PDF on the right, 
 Overleaf のような操作感で使える、完全オフラインの LaTeX エディタ(Windows デスクトップアプリ)です。
 左がエディタ、右が PDF プレビュー。コンパイルは PC にインストールされた TeX Live(latexmk)で行います。
 
-## 使い方
+## インストール
+
+**[⬇ Yu-TeX-Setup.exe(インストーラー)](https://github.com/2qiao22/Yu-TeX/releases/latest/download/Yu-TeX-Setup.exe)** ・ [Yu-TeX-Portable.exe(インストール不要版)](https://github.com/2qiao22/Yu-TeX/releases/latest/download/Yu-TeX-Portable.exe) ・ [すべてのバージョン](https://github.com/2qiao22/Yu-TeX/releases)
+
+必要なもの: 64 ビット版 Windows、[TeX Live](https://www.tug.org/texlive/windows.html)
+
+1. TeX Live が入っていない場合は、先に [TeX Live](https://www.tug.org/texlive/windows.html) をインストールします。
+2. `Yu-TeX-Setup.exe` をダウンロードして実行します(管理者権限は不要)。
+3. 「Windows によって PC が保護されました」と表示されたら **詳細情報 → 実行** を選びます(コード署名をしていないためです)。
+4. デスクトップまたはスタートメニューから **Yu-TeX** を起動し、「新規プロジェクト」から始めます。Overleaf からダウンロードした ZIP は一覧画面にドロップすると取り込めます。
+
+- TeX Live は自動で検出します。見つからない場合は 設定 > アプリ で bin フォルダを指定してください。
+- 更新: 新しいインストーラーを実行すると上書きされます。設定と文書は残ります。
+- アンインストール: Windows の 設定 > アプリ > インストールされているアプリ から行います。`ドキュメント\Yu-TeX` の文書は残ります。
+
+<details>
+<summary>English</summary>
+
+Requires 64-bit Windows and [TeX Live](https://www.tug.org/texlive/windows.html). Download and run [Yu-TeX-Setup.exe](https://github.com/2qiao22/Yu-TeX/releases/latest/download/Yu-TeX-Setup.exe) (no administrator rights needed), or use the [portable version](https://github.com/2qiao22/Yu-TeX/releases/latest/download/Yu-TeX-Portable.exe). The executables are not code-signed, so SmartScreen may warn on first launch: choose **More info → Run anyway**. The UI language can be changed at the top right of the project list.
+
+</details>
+
+## 開発
+
+ソースから動かすには Node.js 22 以降が必要です。
+
+```
+git clone https://github.com/2qiao22/Yu-TeX.git
+cd Yu-TeX
+npm install
+npm start
+```
 
 | 目的 | コマンド |
 | --- | --- |
@@ -18,7 +49,7 @@ Overleaf のような操作感で使える、完全オフラインの LaTeX エ�
 | テスト(実際の TeX Live を使用) | `npm test` |
 | 画面操作の E2E テスト | `npm run e2e` |
 
-必要なもの: TeX Live(自動検出。見つからない場合は 設定 > アプリ で bin フォルダを指定)。
+`package.json` の version と同じ `v` 付きのタグ(例: `v0.3.0`)を push すると、GitHub Actions がビルドして Releases に公開します。
 
 ## 主な機能
 
