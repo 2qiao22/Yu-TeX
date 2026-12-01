@@ -1,8 +1,9 @@
-# v で始まるタグを push すると、Windows 版をビルドして Releases に公開する
+# v で始まるタグを push するか、Actions 画面から手動実行すると、Windows 版をビルドして Releases に公開する
 name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -16,8 +17,14 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Check that the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Determine version
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($TAG)"
+            exit 1
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run typecheck
       # TeX Live が無い環境では、TeX を使うテストは自動的に省略される
@@ -28,4 +35,4 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Yu-TeX-Setup.exe dist/Yu-TeX-Portable.exe dist/SHA256SUMS.txt --title "Yu-TeX $GITHUB_REF_NAME" --notes-file .github/release-notes.md --verify-tag
+        run: gh release create "$TAG" dist/Yu-TeX-Setup.exe dist/Yu-TeX-Portable.exe dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Yu-TeX $TAG" --notes-file .github/release-notes.md

@@ -1,7 +1,7 @@
 {
   "name": "yu-tex",
   "productName": "Yu-TeX",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "オフラインで使えるローカル LaTeX エディタ",
   "author": "2qiao22",
   "private": true,
